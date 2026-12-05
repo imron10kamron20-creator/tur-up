@@ -1,0 +1,25 @@
+{
+  "name": "tur-up",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TurUp — 2 daqiqa, 1 harakat.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c green,magenta \"node --watch server/index.js\" \"vite client\"",
+    "build": "vite build client",
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^6.0.7"
+  }
+}

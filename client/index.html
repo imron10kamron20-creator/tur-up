@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="TurUp — 2 daqiqa, 1 harakat. Stol yonidagi yumshoq harakat eslatgichi." />
+    <meta name="theme-color" content="#F4F8FA" />
+    <script>
+      // Mavzuni sahifa chizilishidan oldin qo'yamiz — yorug'/qorong'i "miltillash" bo'lmasin
+      (function () {
+        var p = 'auto';
+        try { p = JSON.parse(localStorage.getItem('turup.theme')) || 'auto'; } catch (e) {}
+        var dark = p === 'dark' || (p !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#000000' : '#F4F8FA');
+      })();
+    </script>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap&subset=latin,latin-ext,cyrillic" rel="stylesheet" />
+    <title>TurUp — 2 daqiqa, 1 harakat</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
